@@ -30,14 +30,15 @@ attack_paths:
     scenario: helpdesk
     privilege_escalation: ServicePrincipalAbuse
     method: GraphAPIPermission
-    app_role:     
+    app_role: random     
 
   attack_path_3:
     enabled: false
-    password: ABCD123!qwerg
-    priv_esc: AzureADRole
-    method: helpdesk    
-    token: true
+    initial_acess: token
+    scenario: helpdesk
+    privilege_escalation: ServicePrincipalAbuse
+    method: GraphAPIPermission
+    app_role: random  
 ````
 
 ### Tenant Configuration
