@@ -18,7 +18,7 @@ tenant:
 attack_paths:
   attack_path_1:
     enabled: true
-    initial_acess: password 
+    initial_access: password 
     scenario: direct
     privilege_escalation: ServicePrincipalAbuse
     method: AzureADRole
@@ -26,7 +26,7 @@ attack_paths:
 
   attack_path_2:
     enabled: true
-    initial_acess: token
+    initial_access: token
     scenario: helpdesk
     privilege_escalation: ServicePrincipalAbuse
     method: GraphAPIPermission
@@ -34,7 +34,7 @@ attack_paths:
 
   attack_path_3:
     enabled: false
-    initial_acess: token
+    initial_access: token
     scenario: helpdesk
     privilege_escalation: ServicePrincipalAbuse
     method: GraphAPIPermission
@@ -56,13 +56,27 @@ The `tenant` section defines the Azure AD tenant details and the number of entit
 
 The `attack_paths` section defines different attack paths to simulate within the tenant. Each attack path can have its own configuration.
 
-#### Common Attack Path Options
+### Common Attack Path Options
 
-- `enabled`: A boolean indicating whether the attack path is enabled.
-- `initial_acess`: The method of initial access, either `password` or `token`.
-- `scenario`: The scenario type, such as `direct` or `helpdesk`.
-- `privilege_escalation`: The method of privilege escalation, such as `ServicePrincipalAbuse`.
-- `method`: The method used, such as `AzureADRole` or `GraphAPIPermission`.
+- **enabled**: A boolean indicating whether the attack path is enabled.
+  - **true**: The attack path is enabled and will be configured.
+  - **false**: The attack path is disabled and will not be configured.
+
+- **initial_acess**: The method of initial access, either `password` or `token`.
+  - **password**: Assigns a password to the user for initial access, simulating scenarios where an attacker has obtained valid credentials.
+  - **token**: Generates JWT access tokens for initial access, simulating scenarios where an attacker uses stolen tokens.
+
+- **scenario**: The scenario type, such as `direct` or `helpdesk`.
+  - **direct**: Simulates direct access scenarios where the attacker gains initial access through user accounts with assigned passwords or tokens.
+  - **helpdesk**: Simulates scenarios where the attacker gains initial access through helpdesk accounts with specific roles.
+
+- **privilege_escalation**: The method of privilege escalation, such as `ServicePrincipalAbuse`.
+  - **ServicePrincipalAbuse**: Simulates privilege escalation by abusing misconfigurations in service principal roles and permissions.
+
+- **method**: The method used, such as `AzureADRole` or `GraphAPIPermission`.
+  - **AzureADRole**: Assigns Azure AD roles to users or applications to simulate privilege escalation through role abuse.
+  - **GraphAPIPermission**: Assigns Graph API permissions to applications to simulate privilege escalation through permission abuse.
+
 
 #### Specific Attack Path Options
 
