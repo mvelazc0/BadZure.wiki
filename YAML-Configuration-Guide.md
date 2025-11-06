@@ -2,7 +2,7 @@
 
 ## Overview
 
-BadZure uses a YAML configuration file to define the setup of an Azure AD tenant, including the number of users, groups, applications, administrative units, Azure resources, and attack paths. This guide will help you understand the structure and options available in the YAML configuration file.
+BadZure uses a YAML configuration file to define the setup of Entra ID tenants and Azure subscriptions, including the number of users, groups, applications, administrative units, Azure resources, and attack paths. This guide will help you understand the structure and options available in the YAML configuration file.
 
 ## Example Configuration
 
