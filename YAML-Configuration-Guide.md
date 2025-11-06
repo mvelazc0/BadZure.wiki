@@ -63,8 +63,8 @@ The `tenant` section defines the Azure AD tenant details and the number of entit
 - `subscription_id`: The Azure subscription ID for provisioning Azure resources.
 
 ### Azure AD Entities
-- `users`: The number of user accounts to create (recommended: 50-200 for realistic scenarios).
-- `applications`: The number of application registrations to create (recommended: 20-50).
+- `users`: The number of user accounts to create.
+- `applications`: The number of application registrations to create.
 - `groups`: The number of security groups to create.
 - `administrative_units`: The number of administrative units to create.
 
