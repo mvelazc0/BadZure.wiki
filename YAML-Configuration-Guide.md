@@ -68,7 +68,7 @@ The `tenant` section defines the Azure AD tenant details and the number of entit
 - `groups`: The number of security groups to create.
 - `administrative_units`: The number of administrative units to create.
 
-### Azure Resources (New in Dev Branch)
+### Azure Resources 
 - `resource_groups`: The number of Azure resource groups to create.
 - `key_vaults`: The number of Azure Key Vaults to provision.
 - `storage_accounts`: The number of Azure Storage Accounts to create.
@@ -101,7 +101,7 @@ The `attack_paths` section defines different attack paths to simulate within the
   - **AzureADRole**: Assigns Azure AD roles to users or applications to simulate privilege escalation through role abuse.
   - **GraphAPIPermission**: Assigns Graph API permissions to applications to simulate privilege escalation through permission abuse.
 
-### Principal Types (New Feature)
+### Principal Types
 
 For **KeyVaultAbuse** and **StorageAccountAbuse** attack paths, you can specify the type of principal that will have access to the Azure resources:
 
