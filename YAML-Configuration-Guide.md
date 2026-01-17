@@ -1,4 +1,4 @@
-### YAML Configuration Guide
+# YAML Configuration Guide
 
 ## Overview
 
@@ -29,20 +29,29 @@ attack_paths:
     enabled: true
     initial_access: password 
     scenario: direct
-    privilege_escalation: ServicePrincipalAbuse
+    privilege_escalation: ApplicationOwnershipAbuse
     method: AzureADRole
     entra_role: random
 
   attack_path_2:
     enabled: true
     initial_access: token
+    privilege_escalation: ApplicationAdministratorAbuse
+    method: APIPermission
+    api_type: exchange
+    app_role: dc890d15-9560-4a4c-9b7f-a736ec74ec40
+
+  attack_path_3:
+    enabled: true
+    initial_access: password
     scenario: helpdesk
     privilege_escalation: KeyVaultAbuse
     principal_type: managed_identity
-    method: GraphAPIPermission
+    method: APIPermission
+    api_type: graph
     app_role: random
 
-  attack_path_3:
+  attack_path_4:
     enabled: true
     initial_access: password
     privilege_escalation: StorageAccountAbuse
@@ -88,27 +97,36 @@ The `attack_paths` section defines different attack paths to simulate within the
   - **password**: Assigns a password to the user for initial access, simulating scenarios where an attacker has obtained valid credentials.
   - **token**: Generates JWT access tokens for initial access, simulating scenarios where an attacker uses stolen tokens.
 
-- **scenario**: The scenario type, such as `direct` or `helpdesk`.
-  - **direct**: Simulates direct access scenarios where the attacker gains initial access through user accounts with assigned passwords or tokens.
-  - **helpdesk**: Simulates scenarios where the attacker gains initial access through helpdesk accounts with specific roles (Helpdesk Administrator role).
+- **scenario**: The scenario type (optional, only for ApplicationOwnershipAbuse).
+  - **direct**: The user directly owns the application.
+  - **helpdesk**: The user has Helpdesk Administrator role and can reset the application owner's password.
 
-- **privilege_escalation**: The method of privilege escalation. Available options:
-  - **ServicePrincipalAbuse**: Simulates privilege escalation by abusing misconfigurations in service principal roles and permissions.
-  - **KeyVaultAbuse**: Simulates privilege escalation through Azure Key Vault access to retrieve application secrets.
-  - **StorageAccountAbuse**: Simulates privilege escalation through Azure Storage Account access to retrieve certificates and private keys.
+- **privilege_escalation**: The privilege escalation technique. Available options:
+  - **ApplicationOwnershipAbuse**: Exploits application ownership to add credentials to privileged applications.
+  - **ApplicationAdministratorAbuse**: Exploits the Application Administrator role to manage any application and add credentials.
+  - **KeyVaultAbuse**: Retrieves application secrets stored in Azure Key Vault.
+  - **StorageAccountAbuse**: Retrieves application certificates and private keys from Azure Storage.
 
-- **method**: The method used for privilege escalation:
-  - **AzureADRole**: Assigns Azure AD roles to users or applications to simulate privilege escalation through role abuse.
-  - **GraphAPIPermission**: Assigns Graph API permissions to applications to simulate privilege escalation through permission abuse.
+- **method**: The method used to assign privileges to applications:
+  - **AzureADRole**: Assigns Entra ID roles to applications.
+  - **APIPermission**: Assigns API permissions to applications (supports Microsoft Graph and Exchange Online).
 
 ### Principal Types
 
-For **KeyVaultAbuse** and **StorageAccountAbuse** attack paths, you can specify the type of principal that will have access to the Azure resources:
+For **KeyVaultAbuse** and **StorageAccountAbuse** attack paths, specify the type of principal that will access the Azure resources:
 
-- **principal_type**: The type of identity that will be granted access:
-  - **user**: A regular user account will be granted access to the resource.
-  - **service_principal**: An application's service principal will be granted access.
-  - **managed_identity**: A virtual machine's managed identity will be granted access.
+- **principal_type**: The type of identity granted access:
+  - **user**: A regular user account.
+  - **service_principal**: An application's service principal.
+  - **managed_identity**: A virtual machine's managed identity.
+
+### API Permission Configuration
+
+When using `method: APIPermission`, you can specify the API type:
+
+- **api_type**: The API to assign permissions for:
+  - **graph**: Microsoft Graph API (default)
+  - **exchange**: Exchange Online API
 
 ### Role and Permission Configuration
 
@@ -132,5 +150,44 @@ app_role:
 #### Random Assignment
 ```yaml
 entra_role: random  # Assigns a random high-privileged Entra role
-app_role: random    # Assigns a random high-privileged Graph API permission
+app_role: random    # Assigns a random high-privileged API permission
 ```
+
+## Privilege Escalation Techniques
+
+### ApplicationOwnershipAbuse
+Simulates an attacker who owns an application and can add credentials to it. The application has high-privileged roles or API permissions.
+
+**Required fields:**
+- `privilege_escalation: ApplicationOwnershipAbuse`
+- `method`: AzureADRole or APIPermission
+- `entra_role` or `app_role`: The privileges assigned to the application
+
+**Optional fields:**
+- `scenario`: direct (default) or helpdesk
+
+### ApplicationAdministratorAbuse
+Simulates an attacker with the Application Administrator role who can manage any application in the tenant and add credentials to privileged applications.
+
+**Required fields:**
+- `privilege_escalation: ApplicationAdministratorAbuse`
+- `method`: AzureADRole or APIPermission
+- `entra_role` or `app_role`: The privileges assigned to the target application
+
+### KeyVaultAbuse
+Simulates an attacker with access to Azure Key Vault who retrieves application secrets to authenticate as the application.
+
+**Required fields:**
+- `privilege_escalation: KeyVaultAbuse`
+- `principal_type`: user, service_principal, or managed_identity
+- `method`: AzureADRole or APIPermission
+- `entra_role` or `app_role`: The privileges assigned to the application
+
+### StorageAccountAbuse
+Simulates an attacker with access to Azure Storage who retrieves application certificates and private keys to authenticate as the application.
+
+**Required fields:**
+- `privilege_escalation: StorageAccountAbuse`
+- `principal_type`: user, service_principal, or managed_identity
+- `method`: AzureADRole or APIPermission
+- `entra_role` or `app_role`: The privileges assigned to the application
